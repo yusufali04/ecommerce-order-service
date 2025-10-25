@@ -59,10 +59,10 @@ export class KafkaBroker implements MessageBroker {
         await this.consumer.run({
             eachMessage: async ({ topic, message }: EachMessagePayload) => {
                 switch (topic) {
-                    case "product":
+                    case config.get("kafka.productTopic"):
                         await handleProductUpdate(message.value.toString());
                         return;
-                    case "topping":
+                    case config.get("kafka.toppingTopic"):
                         await handleToppingUpdate(message.value.toString())
                         return;
                     default:

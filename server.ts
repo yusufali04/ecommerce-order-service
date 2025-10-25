@@ -14,7 +14,7 @@ const startServer = async () => {
     await broker.connectProducer();
 
     await broker.connectConsumer();
-    await broker.consumeMessage(['product', 'topping'], false)
+    await broker.consumeMessage([config.get("kafka.productTopic"), config.get("kafka.toppingTopic")], false)
     app
       .listen(PORT, () => console.log(`Listening on port ${PORT}`))
       .on("error", (err) => {
